@@ -1,0 +1,35 @@
+<div class="container mt-4">
+
+  <h3>Listado de Estudiantes</h3>
+
+  <div class="alert alert-success" *ngIf="mensaje">
+    {{ mensaje }}
+  </div>
+
+  <table class="table table-bordered mt-3" *ngIf="estudiantes.length > 0">
+    <thead>
+      <tr>
+        <th># Control</th>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Dirección</th>
+        <th>Teléfono</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let est of estudiantes">
+        <td>{{ est.numeroControl }}</td>
+        <td>{{ est.nombre }}</td>
+        <td>{{ est.email }}</td>
+        <td>
+          {{ est.direccion.calle }},
+          {{ est.direccion.colonia }},
+          {{ est.direccion.ciudad }}
+        </td>
+        <td>{{ est.telefono }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

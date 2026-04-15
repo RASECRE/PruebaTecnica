@@ -1,0 +1,39 @@
+<form (ngSubmit)="guardar()">
+
+  <div class="mb-3">
+    <label>Nombre</label>
+    <input type="text" class="form-control"
+           [(ngModel)]="documento.nombre"
+           name="nombre">
+  </div>
+
+  <div class="mb-3">
+    <label>Descripción</label>
+    <textarea class="form-control"
+              [(ngModel)]="documento.descripcion"
+              name="descripcion"></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label>Archivo</label>
+    <input type="file"
+           class="form-control"
+           (change)="onFileChange($event)">
+  </div>
+
+  <div class="mb-3">
+    <label>Autorizadores</label>
+    <select multiple class="form-control"
+            [(ngModel)]="documento.autorizadores"
+            name="autorizadores">
+
+      <option *ngFor="let user of usuarios" [ngValue]="user">
+        {{ user }}
+      </option>
+
+    </select>
+  </div>
+
+  <button class="btn btn-primary">Subir</button>
+
+</form>
